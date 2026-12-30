@@ -26,3 +26,12 @@ Cuidados adotados:
 - `verificar_custos.sh` mostra se algum projeto da conta tem faturamento ativo. Ele só lê, não altera nada.
 - `coletar_evidencias.sh` encerra a API assim que termina os testes.
 - O repositório não tem credenciais, e o `.gitignore` bloqueia `.env` e arquivos de chave.
+
+## Testes e CI
+
+`test_app.py` confere o `/health` e o contrato do `PUT /itens/<id>`. O GitHub Actions roda esses testes a cada push ou pull request (`.github/workflows/ci.yml`) e marca a execução como falha se algum quebrar.
+
+```bash
+pip install pytest
+pytest -v
+```
