@@ -1,0 +1,13 @@
+# Ambiente virtual e cache do Python
+venv/
+__pycache__/
+*.pyc
+
+# Credenciais: nunca versionar
+.env
+*.pem
+*.key
+
+# Saidas geradas na maquina
+evidencias-*.txt
+servidor.log
