@@ -1,0 +1,23 @@
+# Git e ambiente local
+.git
+.github
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credenciais
+.env
+*.pem
+*.key
+
+# Nao fazem parte da API
+test_app.py
+README.md
+*.sh
+*.log
+evidencias-*.txt
+entrega-*.txt
+
+dados/fila.jsonl
+dados/eventos.db

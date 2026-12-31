@@ -1,0 +1,18 @@
+{
+  "aluno_id": "aluno-7876",
+  "devices": [
+    "sensor-7876"
+  ],
+  "processado_em": "2026-12-31T16:35:47+00:00",
+  "mensagens_recebidas": 7,
+  "eventos_validos": 5,
+  "duplicados_ignorados": 1,
+  "invalidos_na_dlq": 1,
+  "temperatura_c": {
+    "media": 34.32,
+    "minima": 20.86,
+    "maxima": 41.72
+  },
+  "umidade_media_pct": 52.7,
+  "alertas_acima_de_38c": 2
+}

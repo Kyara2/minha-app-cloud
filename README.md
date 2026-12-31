@@ -5,6 +5,7 @@ API REST em Flask do Lab 1 (Módulo 4.2, Computação em Nuvem). Identificação
 | Método | Rota | Resposta |
 |---|---|---|
 | GET | `/health` | 200 com o status da API |
+| GET | `/resumo` | 200 com o resumo do pipeline IoT, ou 404 se ele ainda não rodou |
 | PUT | `/itens/<id>` | 200 com o item, ou 400 se faltar o campo `nome` |
 
 ## Como rodar
@@ -19,7 +20,7 @@ A API responde em `http://localhost:8080`. Os dados são simulados e ficam só e
 
 ## Custos e segurança
 
-Este laboratório roda só no Google Cloud Shell, que é gratuito. Nenhuma VM, serviço do Cloud Run ou outro recurso cobrado é criado, e não é preciso ativar faturamento.
+O desenvolvimento roda no Google Cloud Shell, que é gratuito, e a API é publicada no plano gratuito do Render. Nenhuma VM ou outro recurso cobrado é criado.
 
 Cuidados adotados:
 
@@ -34,4 +35,26 @@ Cuidados adotados:
 ```bash
 pip install pytest
 pytest -v
+```
+
+## Pipeline IoT (Lab 4)
+
+```
+simulador_iot.py -> dados/fila.jsonl -> consumidor.py -> SQLite + DLQ -> dados/resumo.json -> GET /resumo
+```
+
+- **Ingestão:** o simulador publica 7 mensagens do `sensor-7876`: 5 válidas, 1 duplicada e 1 inválida. Um arquivo faz o papel da fila; em produção seria um serviço como o Pub/Sub.
+- **Duplicado:** o `event_id` é chave primária, então o mesmo evento não conta duas vezes.
+- **Inválido:** vai para a tabela `dlq` com o motivo, sem travar os demais.
+- **Publicação:** a API mostra o resumo da última execução enviada ao repositório.
+
+```bash
+python3 simulador_iot.py && python3 consumidor.py
+```
+
+## Docker
+
+```bash
+docker build -t minha-app-cloud:7876-v2 .
+docker run -p 8080:8080 minha-app-cloud:7876-v2
 ```
