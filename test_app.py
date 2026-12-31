@@ -1,6 +1,6 @@
 from app import app
 
-ALUNO_ID = "aluno-9999"
+ALUNO_ID = "aluno-7876"
 
 
 def test_health_retorna_200_e_aluno_id():
